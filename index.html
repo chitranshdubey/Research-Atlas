@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research Atlas is a curated guide to landmark AI research papers, with plain-English summaries, side-by-side comparison, BibTeX citations and a personal reading list.">
+  <meta name="author" content="Chitransh Dubey">
+  <meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151d" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research Atlas - A curated guide to landmark AI research">
+  <meta property="og:description" content="Plain-English summaries of 12 influential AI papers, a beginner reading path, comparison tools and citations.">
+  <meta name="twitter:card" content="summary">
+  <title>Research Atlas | A Curated Guide to AI Research</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c2541'/%3E%3Ctext x='18' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23f6f1e9'%3ER%3C/text%3E%3Ccircle cx='47' cy='43' r='4.5' fill='%23ff9a5c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#discover">Skip to papers</a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Research Atlas home"><span class="brand-mark">R<span>.</span></span>Research Atlas</a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#start">Overview</a>
+        <a class="nav-link" href="#discover">Papers</a>
+        <a class="nav-link" href="#readinglist">Reading list</a>
+        <a class="nav-link" href="#timeline">Timeline</a>
+        <a class="nav-link" href="#landscape">Organisations</a>
+        <a class="nav-link" href="#about">About</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="start">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Curated guide &middot; Artificial intelligence</p>
+          <h1>The research behind <em>modern AI,</em> made readable.</h1>
+          <p class="lead">A curated collection of landmark papers, each summarised in plain English with context on why it matters. Follow a guided reading path, compare papers, and build a citation-ready reading list.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="#discover">Explore the papers</a>
+            <button class="btn" id="random-btn" type="button">Open a random paper</button>
+          </div>
+          <dl class="stats" id="stats" aria-label="Collection at a glance"></dl>
+        </div>
+        <aside class="path-card" aria-labelledby="path-title">
+          <p class="eyebrow">Guided path</p>
+          <h2 id="path-title">New to AI research? Start here.</h2>
+          <p>Four papers that tell the story of modern deep learning, in reading order.</p>
+          <ol class="path-list" id="path-list"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="discover" class="block tint">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Paper library</p><h2>Browse the collection</h2></div>
+          <p>Every entry includes a simplified summary, its significance, a difficulty level and a link to the original paper.</p>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span aria-hidden="true">&#8981;</span><span class="visually-hidden">Search papers</span>
+            <input id="search" type="search" placeholder="Search by title, author, topic or idea" autocomplete="off"><kbd title="Press / to search">/</kbd></label>
+          <div class="filters" role="group" aria-label="Filter by topic" id="filters"></div>
+        </div>
+        <div class="results-line"><span id="result-count"></span><span>Select &ldquo;Compare&rdquo; on two papers to view them side by side</span></div>
+        <div class="paper-grid" id="paper-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><p>No papers match your search. Try a different keyword or topic.</p></div>
+      </div>
+    </section>
+
+    <section id="readinglist" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Your collection</p><h2>Reading list</h2></div>
+          <div class="list-actions">
+            <button class="btn" id="export-btn" type="button">Download as text file</button>
+            <button class="btn" id="clear-btn" type="button">Clear list</button>
+          </div>
+        </div>
+        <ul class="saved-list" id="saved-list"></ul>
+        <p class="muted-note" id="saved-empty">Your reading list is empty. Use the star on any paper to add it. The list is saved in this browser only.</p>
+      </div>
+    </section>
+
+    <section id="timeline" class="block tint">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Chronology</p><h2>A decade of progress</h2></div>
+          <p>The papers in this collection in order of publication, with the contribution each one made.</p>
+        </div>
+        <ol class="timeline" id="timeline-list"></ol>
+      </div>
+    </section>
+
+    <section id="landscape" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Further reading</p><h2>Where the research happens</h2></div>
+          <p>Research labs and open communities worth following, including groups working on Indian languages and problems.</p>
+        </div>
+        <div class="org-grid">
+          <a class="org" href="https://www.microsoft.com/en-us/research/" target="_blank" rel="noreferrer"><b aria-hidden="true">&#8599;</b><strong>Microsoft Research</strong><small>Computing research across many fields</small></a>
+          <a class="org" href="https://openai.com/research/" target="_blank" rel="noreferrer"><b aria-hidden="true">&#8599;</b><strong>OpenAI Research</strong><small>Capable and beneficial AI</small></a>
+          <a class="org" href="https://deepmind.google/research/" target="_blank" rel="noreferrer"><b aria-hidden="true">&#8599;</b><strong>Google DeepMind</strong><small>Research towards general intelligence</small></a>
+          <a class="org" href="https://www.anthropic.com/research" target="_blank" rel="noreferrer"><b aria-hidden="true">&#8599;</b><strong>Anthropic Research</strong><small>AI safety and interpretability</small></a>
+          <a class="org" href="https://www.microsoft.com/en-us/research/lab/microsoft-research-india/" target="_blank" rel="noreferrer"><b aria-hidden="true">&#8599;</b><strong>Microsoft Research India</strong><small>Research lab based in Bengaluru</small></a>
+          <a class="org" href="https://ai4bharat.org/" target="_blank" rel="noreferrer"><b aria-hidden="true">&#8599;</b><strong>AI4Bharat</strong><small>Open AI for Indian languages</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="block tint">
+      <div class="wrap about-body">
+        <div><p class="eyebrow">About the project</p><h2>Built to make research approachable.</h2></div>
+        <div>
+          <p>Research Atlas is an independent academic project by <strong>Chitransh Dubey</strong>, B.Tech Computer Science &amp; Information Technology, KIET Group of Institutions. It aims to lower the barrier to reading primary AI research.</p>
+          <p class="fine"><strong>Note:</strong> Summaries are simplified introductions written for learning and are not a substitute for the papers. Always consult the original publication. This site is not affiliated with, or endorsed by, any organisation mentioned.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="compare-bar" id="compare-bar" role="region" aria-label="Compare papers">
+    <span id="compare-text"></span>
+    <button class="btn primary" id="compare-go" type="button" disabled>Compare</button>
+    <button class="btn" id="compare-clear" type="button">Clear</button>
+  </div>
+
+  <dialog id="compare-dialog" aria-labelledby="cmp-title">
+    <div class="dlg-head"><h2 id="cmp-title">Side-by-side comparison</h2><button class="icon-btn" id="compare-close" type="button">Close</button></div>
+    <div id="compare-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <div class="wrap">
+      <div><strong>Research Atlas</strong><br>An independent academic project &middot; 2026</div>
+      <div class="foot-links"><a href="#discover">Papers</a><a href="#readinglist">Reading list</a><a href="#timeline">Timeline</a><a href="#about">About</a><a href="#top">Back to top &uarr;</a></div>
+      <div>Created by Chitransh Dubey<br>KIET Group of Institutions</div>
+    </div>
+  </footer>
+</body>
+</html>
